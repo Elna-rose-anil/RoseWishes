@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>__TITLE__</title>
+  <meta name="description" content="__DESCRIPTION__" />
+  <meta name="theme-color" content="__THEME_COLOR__" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rose Wishes" />
+  <meta property="og:title" content="__TITLE__" />
+  <meta property="og:description" content="__DESCRIPTION__" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23ffe4ec'/%3E%3Cpath d='M50 78C29 61 20 50 20 38c0-9 7-16 15-16 6 0 11 3 15 8 4-5 9-8 15-8 8 0 15 7 15 16 0 12-9 23-30 40Z' fill='%23d9718d'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Dancing+Script:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Quicksand:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/card.css" />
+  <link rel="stylesheet" href="/css/creator.css" />
+</head>
+<body>
+
+<div class="page-atmosphere" aria-hidden="true">
+  <span class="atmo-blob blob-one"></span>
+  <span class="atmo-blob blob-two"></span>
+  <span class="atmo-blob blob-three"></span>
+  <span class="atmo-grain"></span>
+</div>
+
+<canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
+<div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+<div id="heartLayer" class="heart-layer" aria-hidden="true"></div>
+
+<!-- ================= LANDING ================= -->
+<section class="view landing-view" id="landingView">
+  <div class="page-shell">
+
+    <header class="topbar container">
+      <a class="brand" href="/" data-link aria-label="Rose Wishes home">
+        Rose <span class="brand-amp">Wishes</span>
+      </a>
+      <nav class="topnav">
+        <a class="nav-link" href="#how-it-works">how it works</a>
+        <a class="btn btn-small" href="/create" data-link>make a card <span aria-hidden="true">♡</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-flower" aria-hidden="true">✿</span> birthday cards that feel like a hug</p>
+          <h1>Send a birthday card they can <em>actually blow out.</em></h1>
+          <p class="lede">Write a letter, tape in your favourite photos, and send a little cake with real candles. One link, a whole lot of happy tears.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="/create" data-link>make a free card <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="/demo" data-link>peek at a sample</a>
+          </div>
+          <ul class="hero-list" aria-label="Card features">
+            <li><span aria-hidden="true">♡</span> petals on open</li>
+            <li><span aria-hidden="true">♡</span> a wish they can make</li>
+            <li><span aria-hidden="true">♡</span> no sign-up, ever</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-halo"></span>
+
+          <div class="hero-note-card">
+            <span class="tape tape-hero"></span>
+            <p class="hero-note-top">happy birthday,</p>
+            <p class="hero-note-name">maya</p>
+            <p class="hero-note-love">we made you a little something</p>
+            <div class="hero-cake">
+              <span class="mini-candle c1"><i></i></span>
+              <span class="mini-candle c2"><i></i></span>
+              <span class="mini-candle c3"><i></i></span>
+              <span class="mini-tier mini-top"></span>
+              <span class="mini-tier mini-bottom"></span>
+              <span class="mini-plate"></span>
+            </div>
+          </div>
+
+          <div class="hero-polaroid">
+            <span class="tape tape-polaroid-hero"></span>
+            <div class="hero-photo">
+              <span class="photo-sun"></span>
+              <span class="photo-hill photo-hill-one"></span>
+              <span class="photo-hill photo-hill-two"></span>
+              <span class="photo-heart">♡</span>
+            </div>
+            <p>us, always</p>
+          </div>
+
+          <span class="float-chip chip-one">rose petals inside</span>
+          <span class="float-chip chip-two">a wish to make</span>
+          <span class="hero-sticker">♡</span>
+          <span class="css-petal hp-one"></span>
+          <span class="css-petal hp-two"></span>
+          <span class="css-petal hp-three"></span>
+        </div>
+      </section>
+
+      <section class="how-section container" id="how-it-works">
+        <div class="section-head">
+          <p class="eyebrow">how it works</p>
+          <h2>Three little steps to a very big smile.</h2>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <div class="step-icon icon-blush" aria-hidden="true">✿</div>
+            <h3>Make it theirs</h3>
+            <p>Pick a pastel mood, add their name and age, and choose how many candles go on the cake.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <div class="step-icon icon-mint" aria-hidden="true">♡</div>
+            <h3>Fill it with love</h3>
+            <p>Write a letter in one of five fonts, upload your favourite photos for the polaroids, and add a soft melody.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <div class="step-icon icon-lav" aria-hidden="true">✦</div>
+            <h3>Send one little link</h3>
+            <p>They open it, petals fall, candles get blown out, and the first slice is theirs. No app needed.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="feature-band container">
+        <div class="feature-item">
+          <span class="feature-mark" aria-hidden="true">❀</span>
+          <h3>Petals on open</h3>
+          <p>A soft rose-petal shower, because they deserve an entrance.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-mark" aria-hidden="true">✧</span>
+          <h3>Five letter fonts</h3>
+          <p>From neat typewriter to proper handwriting, pick the voice that feels like you.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-mark" aria-hidden="true">♡</span>
+          <h3>A real little wish</h3>
+          <p>They can blow out the candles with their breath (mic!) or a tap, then cut the cake.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-mark" aria-hidden="true">▣</span>
+          <h3>Taped-in memories</h3>
+          <p>Upload a few favourite photos and we&rsquo;ll turn each one into a keepsake polaroid.</p>
+        </div>
+      </section>
+
+      <section class="cta-panel container">
+        <span class="cta-flower" aria-hidden="true">✿</span>
+        <p class="eyebrow">go on, make their day</p>
+        <h2>Someone you love has a birthday coming up.</h2>
+        <p>Make their card in two minutes. It&rsquo;s free, and the link opens for everyone.</p>
+        <a class="btn btn-primary btn-large" href="/create" data-link>make a birthday card <span aria-hidden="true">♡</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <p class="brand brand-small">Rose <span class="brand-amp">Wishes</span></p>
+      <p>birthday cards, made with petals, sugar &amp; a little bit of code.</p>
+      <p class="footer-fine">made for the people you love · no accounts, no fuss</p>
+    </footer>
+  </div>
+</section>
+
+<!-- ================= CREATOR ================= -->
+<section class="view creator-view" id="creatorView" hidden>
+  <div class="page-shell">
+    <header class="topbar container">
+      <a class="brand" href="/" data-link aria-label="Rose Wishes home">
+        Rose <span class="brand-amp">Wishes</span>
+      </a>
+      <a class="nav-link back-link" href="/" data-link><span aria-hidden="true">←</span> back home</a>
+    </header>
+
+    <main class="container">
+      <div class="creator-head">
+        <p class="eyebrow"><span class="eyebrow-flower" aria-hidden="true">✿</span> make a little magic</p>
+        <h1>A birthday card, made by you.</h1>
+        <p class="lede">About two minutes of your time. The happy tears last much longer.</p>
+      </div>
+
+      <div class="creator-grid">
+        <form class="form-panel" id="cardForm" novalidate autocomplete="off">
+
+          <section class="form-block">
+            <div class="block-head">
+              <span class="step-number">01</span>
+              <div>
+                <h2>the birthday human</h2>
+                <p>Who is this little bundle of love for?</p>
+              </div>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span>their name</span>
+                <input id="fieldName" type="text" maxlength="40" placeholder="Maya" required />
+              </label>
+              <label class="field field-narrow">
+                <span>turning <em>(optional)</em></span>
+                <input id="fieldAge" type="number" min="1" max="120" inputmode="numeric" placeholder="23" />
+              </label>
+            </div>
+            <label class="field">
+              <span>from</span>
+              <input id="fieldFrom" type="text" maxlength="40" placeholder="Sam" />
+            </label>
+          </section>
+
+          <section class="form-block">
+            <div class="block-head">
+              <span class="step-number">02</span>
+              <div>
+                <h2>pick a pastel mood</h2>
+                <p>The whole card blooms in this colour.</p>
+              </div>
+            </div>
+            <div class="theme-grid" id="themeGrid" role="radiogroup" aria-label="Card colour theme">
+              <button class="theme-option is-active" type="button" data-theme="blush" aria-pressed="true">
+                <span class="theme-dots dots-blush"><i></i><i></i><i></i></span>
+                strawberry milk
+              </button>
+              <button class="theme-option" type="button" data-theme="lavender" aria-pressed="false">
+                <span class="theme-dots dots-lavender"><i></i><i></i><i></i></span>
+                lavender haze
+              </button>
+              <button class="theme-option" type="button" data-theme="mint" aria-pressed="false">
+                <span class="theme-dots dots-mint"><i></i><i></i><i></i></span>
+                mint sorbet
+              </button>
+              <button class="theme-option" type="button" data-theme="peach" aria-pressed="false">
+                <span class="theme-dots dots-peach"><i></i><i></i><i></i></span>
+                peach fizz
+              </button>
+              <button class="theme-option" type="button" data-theme="sky" aria-pressed="false">
+                <span class="theme-dots dots-sky"><i></i><i></i><i></i></span>
+                blueberry sky
+              </button>
+            </div>
+          </section>
+
+          <section class="form-block">
+            <div class="block-head">
+              <span class="step-number">03</span>
+              <div>
+                <h2>the cake</h2>
+                <p>One candle per wish. Or a few, for good luck.</p>
+              </div>
+            </div>
+            <div class="cake-options">
+              <div class="stepper" aria-label="Number of candles">
+                <button type="button" id="candleMinus" aria-label="One fewer candle">−</button>
+                <span id="candleCount">5 candles</span>
+                <button type="button" id="candlePlus" aria-label="One more candle">+</button>
+              </div>
+              <p class="hint">They can blow them out with their real breath, or just tap.</p>
+            </div>
+          </section>
+
+          <section class="form-block">
+            <div class="block-head">
+              <span class="step-number">04</span>
+              <div>
+                <h2>photos for the polaroids</h2>
+                <p>That one blurry picture you both love counts. Add up to six.</p>
+              </div>
+            </div>
+            <div class="upload-area">
+              <label class="upload-drop" id="uploadDrop" for="photoInput">
+                <span class="upload-plus" aria-hidden="true">＋</span>
+                <span class="upload-main" id="uploadText">choose photos from your gallery</span>
+                <small id="uploadHint">up to 6 photos · JPG, PNG or WebP · we&rsquo;ll resize them nicely</small>
+              </label>
+              <input id="photoInput" type="file" accept="image/*" multiple hidden />
+            </div>
+            <div class="photo-previews" id="photoPreviewList" hidden></div>
+            <label class="field">
+              <span>polaroid caption <em>(optional)</em></span>
+              <input id="fieldCaption" type="text" maxlength="60" placeholder="us, being us" />
+            </label>
+          </section>
+
+          <section class="form-block">
+            <div class="block-head">
+              <span class="step-number">05</span>
+              <div>
+                <h2>the letter</h2>
+                <p>A few honest words are plenty. It doesn&rsquo;t have to be perfect.</p>
+              </div>
+            </div>
+            <label class="field">
+              <span>your words</span>
+              <textarea id="fieldMessage" rows="6" maxlength="1200" placeholder="Happy birthday to the person who makes ordinary Tuesdays feel like something..."></textarea>
+            </label>
+            <div class="field-foot">
+              <span class="count" id="charCount">0 / 1200</span>
+              <span class="hint">line breaks are kept · feelings are encouraged</span>
+            </div>
+            <div class="font-picker">
+              <span class="field-label">letter font</span>
+              <div class="font-options" id="fontOptions" role="radiogroup" aria-label="Letter font">
+                <button class="font-option is-active" type="button" data-font="caveat" aria-pressed="true">
+                  <span class="font-sample font-caveat">Aa</span><span class="font-name">handwritten</span>
+                </button>
+                <button class="font-option" type="button" data-font="dancing" aria-pressed="false">
+                  <span class="font-sample font-dancing">Aa</span><span class="font-name">love letter</span>
+                </button>
+                <button class="font-option" type="button" data-font="playfair" aria-pressed="false">
+                  <span class="font-sample font-playfair">Aa</span><span class="font-name">classic</span>
+                </button>
+                <button class="font-option" type="button" data-font="quicksand" aria-pressed="false">
+                  <span class="font-sample font-quicksand">Aa</span><span class="font-name">soft</span>
+                </button>
+                <button class="font-option" type="button" data-font="courier" aria-pressed="false">
+                  <span class="font-sample font-courier">Aa</span><span class="font-name">typewriter</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-block">
+            <label class="switch-row">
+              <span class="switch-copy">
+                <strong>a soft birthday melody</strong>
+                <small>plays gently when they open the card</small>
+              </span>
+              <input id="fieldMusic" type="checkbox" checked />
+              <span class="switch-track" aria-hidden="true"><span></span></span>
+            </label>
+          </section>
+
+          <div class="form-submit">
+            <button class="btn btn-primary btn-large btn-full" id="createBtn" type="submit">
+              <span id="createBtnLabel">seal it &amp; get my link</span>
+              <span aria-hidden="true">♡</span>
+            </button>
+            <p class="privacy-note">Your card is saved so the link works for everyone. Only people with the link can find it — no accounts, no public gallery.</p>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+          </div>
+        </form>
+
+        <aside class="preview-panel">
+          <div class="preview-sticky">
+            <div class="preview-heading">
+              <span>a little preview</span>
+              <span class="preview-sparkle" aria-hidden="true">✦</span>
+            </div>
+            <div class="preview-card theme-blush" id="previewCard">
+              <span class="preview-tape" aria-hidden="true"></span>
+              <p class="preview-kicker">happy birthday,</p>
+              <h3 id="previewName">maya</h3>
+              <p class="preview-age" id="previewAge">turning 23</p>
+              <div class="preview-polaroid" id="previewPolaroid">
+                <div class="preview-photo-wrap">
+                  <img id="previewPhoto" alt="" hidden />
+                  <div class="preview-photo-placeholder" id="previewPhotoPlaceholder">
+                    <span class="preview-photo-flower">✿</span>
+                    <span>a favourite memory</span>
+                  </div>
+                </div>
+                <p id="previewCaption">us, being us</p>
+                <span class="preview-photo-count" id="previewPhotoCount" hidden>1</span>
+              </div>
+              <p class="preview-message font-caveat" id="previewMessage">I hope this year is gentle with you, and full of the kind of days you want to remember.</p>
+              <p class="preview-signature">with love, <span id="previewFrom">sam</span></p>
+              <span class="preview-sticker" aria-hidden="true">♡</span>
+            </div>
+            <p class="preview-hint">the real card has rose petals, candles &amp; a cake to cut ✦</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ================= SENT ================= -->
+<section class="view sent-view" id="sentView" hidden>
+  <div class="page-shell">
+    <header class="topbar container">
+      <a class="brand" href="/" data-link aria-label="Rose Wishes home">
+        Rose <span class="brand-amp">Wishes</span>
+      </a>
+      <a class="nav-link back-link" href="/" data-link><span aria-hidden="true">←</span> back home</a>
+    </header>
+
+    <main class="container sent-main">
+      <div class="sent-card">
+        <span class="sent-flower flower-one" aria-hidden="true">✿</span>
+        <span class="sent-flower flower-two" aria-hidden="true">❀</span>
+        <p class="eyebrow">it&rsquo;s wrapped &amp; ready</p>
+        <h1>Your card for <span id="sentName">Maya</span> is ready.</h1>
+        <p class="sent-lede">Send this little link anywhere — a text, WhatsApp, an email, a carrier pigeon. It opens in any browser, no app needed.</p>
+
+        <div class="share-box">
+          <label class="sr-only" for="shareLink">Your card link</label>
+          <input id="shareLink" type="text" readonly />
+          <button class="btn btn-small" id="copyLinkBtn" type="button">copy link</button>
+        </div>
+
+        <div class="sent-actions">
+          <a class="btn btn-primary" id="openCardLink" href="#" target="_blank" rel="noopener">open the card <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" id="whatsappLink" href="#" target="_blank" rel="noopener">share on WhatsApp</a>
+          <button class="btn btn-ghost" id="nativeShareBtn" type="button" hidden>share&hellip;</button>
+        </div>
+
+        <p class="privacy-note">Anyone with the link can open it. It isn&rsquo;t listed anywhere, and there are no accounts to make.</p>
+        <a class="text-link" href="/create" data-link>make another card</a>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ================= CARD / ERROR / LOADING ================= -->
+<section class="view card-view" id="cardView" hidden>
+  <div id="cardMount"></div>
+</section>
+
+<section class="view center-view" id="loadingView" hidden>
+  <div class="message-card loading-card">
+    <span class="loading-flower" aria-hidden="true">✿</span>
+    <h1>untying the ribbon&hellip;</h1>
+    <p>Your little card is on its way.</p>
+  </div>
+</section>
+
+<section class="view center-view" id="errorView" hidden>
+  <div class="message-card">
+    <span class="message-flower" aria-hidden="true">❀</span>
+    <p class="eyebrow">oh no</p>
+    <h1 id="errorTitle">This card got lost in the mail.</h1>
+    <p id="errorText">The link may be mistyped, or the card has floated away. You can still make one full of love.</p>
+    <div class="message-actions">
+      <a class="btn btn-primary" href="/create" data-link>make a birthday card</a>
+      <a class="text-link" href="/" data-link>back home</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARD / ERROR / LOADING ================= -->
+<!-- @@CARD_SHELL@@ -->
+
+<!-- ================= CARD TEMPLATE ================= -->
+<template id="cardTemplate">
+  <div class="card-page" id="cardPage">
+
+    <div class="intro-overlay" id="introOverlay">
+      <div class="intro-inner">
+        <p class="intro-kicker">a little birthday something for</p>
+        <h1 class="intro-name" id="introName">Maya</h1>
+        <p class="intro-from" id="introFrom">from Sam, with love</p>
+
+        <div class="intro-envelope" aria-hidden="true">
+          <span class="intro-env-shadow"></span>
+          <span class="intro-env-letter">♡</span>
+          <span class="intro-env-body"></span>
+          <span class="intro-env-flap"></span>
+          <span class="intro-env-seal">♥</span>
+        </div>
+
+        <button class="open-card-btn" id="openCardBtn" type="button">
+          <span aria-hidden="true">✉</span> open your card <span aria-hidden="true">♡</span>
+        </button>
+        <p class="intro-note" id="introNote">petals inside · sound on for the full effect</p>
+      </div>
+      <span class="intro-flower flower-a" aria-hidden="true">✿</span>
+      <span class="intro-flower flower-b" aria-hidden="true">❀</span>
+      <span class="intro-flower flower-c" aria-hidden="true">✧</span>
+    </div>
+
+    <div class="card-content" id="cardContent">
+      <div class="card-decor" aria-hidden="true">
+        <span class="balloon balloon-one"></span>
+        <span class="balloon balloon-two"></span>
+        <span class="balloon balloon-three"></span>
+        <span class="card-sparkle sparkle-one">✦</span>
+        <span class="card-sparkle sparkle-two">✧</span>
+        <span class="card-sparkle sparkle-three">✦</span>
+      </div>
+
+      <header class="card-topbar">
+        <a class="brand brand-small" href="/" data-link>
+          Rose <span class="brand-amp">Wishes</span>
+        </a>
+        <div class="card-top-actions">
+          <button class="music-toggle" id="musicToggle" type="button" aria-pressed="true" aria-label="Turn birthday music off">
+            <span class="music-icon" aria-hidden="true">♪</span>
+            <span class="music-label" id="musicLabel">music on</span>
+          </button>
+          <a class="card-make-link" href="/create" data-link>make your own <span aria-hidden="true">♡</span></a>
+        </div>
+      </header>
+
+      <main class="card-main">
+        <section class="card-hero">
+          <p class="eyebrow"><span class="eyebrow-flower" aria-hidden="true">✿</span> a little birthday wish</p>
+          <h1>happy birthday, <span class="card-name" id="cardName">Maya</span>!</h1>
+          <p class="card-from" id="cardFrom">from Sam, with a ridiculous amount of love</p>
+          <span class="age-pill" id="agePill" hidden>turning 23</span>
+        </section>
+
+        <div class="card-grid">
+          <section class="cake-panel paper-panel">
+            <div class="panel-head">
+              <p class="panel-kicker">the most important part</p>
+              <h2>make a wish</h2>
+            </div>
+
+            <div class="cake-stage">
+              <div class="cake" id="cake">
+                <span class="cake-glow" aria-hidden="true"></span>
+                <div class="candles" id="candles" aria-label="Birthday candles"></div>
+
+                <div class="cake-tier cake-tier-top">
+                  <span class="frosting" aria-hidden="true"></span>
+                  <span class="sprinkle spr-a"></span>
+                  <span class="sprinkle spr-b"></span>
+                  <span class="sprinkle spr-c"></span>
+                  <span class="sprinkle spr-d"></span>
+                </div>
+
+                <div class="cake-tier cake-tier-bottom">
+                  <span class="frosting" aria-hidden="true"></span>
+                  <span class="cake-heart" aria-hidden="true">♡</span>
+                  <span class="sprinkle spr-e"></span>
+                  <span class="sprinkle spr-f"></span>
+                  <span class="sprinkle spr-g"></span>
+                  <span class="sprinkle spr-h"></span>
+                  <span class="sprinkle spr-i"></span>
+                  <span class="sprinkle spr-j"></span>
+                </div>
+
+                <span class="cake-plate" aria-hidden="true"></span>
+                <span class="knife" id="knife" aria-hidden="true"></span>
+                <div class="cake-slice" id="cakeSlice" aria-hidden="true">
+                  <span class="slice-frosting"></span>
+                  <span class="slice-sponge"></span>
+                  <span class="slice-plate"></span>
+                </div>
+              </div>
+              <p class="slice-note" id="sliceNote" hidden>saved you the corner piece ♡</p>
+            </div>
+
+            <p class="cake-status" id="cakeStatus" aria-live="polite">close your eyes &amp; make it a good one</p>
+
+            <div class="cake-actions" id="cakeActions">
+              <button class="btn btn-cake" id="blowBtn" type="button">blow the candles</button>
+              <button class="text-link mic-link" id="micBtn" type="button">or blow for real <span aria-hidden="true">🎤</span></button>
+            </div>
+
+            <div class="mic-hud" id="micHud" hidden>
+              <div class="mic-copy">
+                <strong>blow toward your mic</strong>
+                <span>gently — like a birthday candle</span>
+              </div>
+              <div class="mic-meter" aria-hidden="true"><span id="micLevel"></span></div>
+              <button class="mic-cancel" id="micCancel" type="button">use a tap instead</button>
+            </div>
+
+            <div class="cut-row" id="cutRow" hidden>
+              <button class="btn btn-cake btn-cut" id="cutBtn" type="button">cut the first slice <span aria-hidden="true">♡</span></button>
+              <p class="hint">the best part, obviously.</p>
+            </div>
+          </section>
+
+          <aside class="card-side">
+            <div class="photo-gallery" id="photoGallery">
+              <figure class="polaroid" id="polaroid">
+                <span class="tape tape-photo" aria-hidden="true"></span>
+                <button class="photo-button" id="photoButton" type="button" aria-label="Open the polaroid photo">
+                  <img id="cardPhoto" alt="" hidden />
+                  <span class="card-photo-placeholder" id="cardPhotoPlaceholder" aria-hidden="true">
+                    <span class="placeholder-sun"></span>
+                    <span class="placeholder-hill hill-a"></span>
+                    <span class="placeholder-hill hill-b"></span>
+                    <span class="placeholder-heart">♡</span>
+                    <span class="placeholder-flower">✿</span>
+                  </span>
+                  <span class="photo-count" id="photoCount" hidden>1</span>
+                </button>
+                <figcaption id="photoCaption">us, being us</figcaption>
+              </figure>
+              <div class="photo-thumbs" id="photoThumbs" hidden></div>
+            </div>
+
+            <div class="love-note">
+              <span class="love-note-heart" aria-hidden="true">♡</span>
+              <p>make a wish.<br />then eat the first slice.<br /><em>house rules.</em></p>
+              <button class="love-button" id="sendLoveBtn" type="button">send a little love</button>
+              <span class="love-count" id="loveCount" aria-live="polite"></span>
+            </div>
+          </aside>
+        </div>
+        <section class="letter-section" id="letterSection">
+          <div class="letter-paper" id="letterPaper">
+            <span class="tape tape-letter" aria-hidden="true"></span>
+            <svg class="letter-sprig" viewBox="0 0 100 130" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                <path d="M48 124c-5-30-2-62 8-97" />
+                <path d="M52 98c-12 1-20-7-20-17 11-1 19 6 20 17Z" />
+                <path d="M54 80c11-1 18-9 18-19-11 1-18 8-18 19Z" />
+                <path d="M56 62c-11-1-18-9-17-19 10 1 17 9 17 19Z" />
+                <path d="M61 44c10-2 16-10 15-19-10 1-15 9-15 19Z" />
+                <circle cx="60" cy="21" r="4.4" />
+                <path d="M60 17c0-5 2-9 6-11M60 17c0-5-2-9-6-11M56 21c-5 0-9 2-11 6M64 21c5 0 9 2 11 6" />
+              </g>
+            </svg>
+            <p class="letter-date">on your birthday</p>
+            <h2 class="letter-dear">Dear <span id="letterToName">Maya</span>,</h2>
+            <div class="letter-message font-caveat" id="letterMessage"></div>
+            <p class="letter-closing">with all my love,</p>
+            <p class="letter-from" id="letterFromName">Sam</p>
+            <p class="letter-ps">p.s. you are so loved.</p>
+            <span class="letter-sticker" aria-hidden="true">♡</span>
+          </div>
+        </section>
+
+        <footer class="card-end">
+          <p class="card-end-note">wishing you a year as lovely as you are.</p>
+          <a class="btn btn-primary" href="/create" data-link>make a card for someone you love <span aria-hidden="true">♡</span></a>
+          <p class="card-end-small">made with petals, sugar &amp; a little bit of code</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+</template>
+
+<!-- ================= LIGHTBOX & TOAST ================= -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">×</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous photo">‹</button>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next photo">›</button>
+  <figure class="lightbox-figure">
+    <img id="lightboxImg" alt="" />
+    <figcaption>
+      <span id="lightboxCaption"></span>
+      <span class="lightbox-counter" id="lightboxCounter" hidden></span>
+    </figcaption>
+  </figure>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
