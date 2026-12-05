@@ -33,6 +33,19 @@
 }
 .card-page > * { position: relative; z-index: 1; }
 
+/* ---- whole-card glass effect ---- */
+.card-page.card-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: rgba(255, 253, 248, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 0;
+}
+
 /* ---- intro overlay ---- */
 .intro-overlay {
   position: fixed;
@@ -268,6 +281,7 @@
 .music-toggle:hover { background: rgba(255, 255, 255, 0.9); transform: translateY(-1px); }
 .music-toggle[aria-pressed="false"] { opacity: 0.6; }
 .music-icon { color: var(--t-deep); font-size: 14px; }
+.theme-icon { font-size: 14px; }
 .card-make-link {
   font-size: 12.5px;
   font-weight: 600;
@@ -279,37 +293,6 @@
 .card-make-link:hover { opacity: 0.72; }
 
 .card-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
-.balloon {
-  position: absolute;
-  width: 54px;
-  height: 66px;
-  border-radius: 50% 50% 48% 52% / 46% 46% 54% 54%;
-  opacity: 0.42;
-  animation: balloon-bob 7s ease-in-out infinite;
-}
-.balloon::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 96%;
-  width: 1px;
-  height: 74px;
-  background: color-mix(in srgb, var(--t-deep) 28%, transparent);
-}
-.balloon::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -5px;
-  width: 10px;
-  height: 8px;
-  transform: translateX(-50%);
-  background: inherit;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-.balloon-one { left: 4%; top: 17%; background: var(--t-soft); }
-.balloon-two { right: 5%; top: 30%; width: 42px; height: 52px; background: #ffe6ba; animation-delay: -2.4s; }
-.balloon-three { right: 13%; top: 8%; width: 32px; height: 40px; background: var(--t-glow); animation-delay: -4.5s; }
 .card-sparkle {
   position: absolute;
   color: var(--t-accent);
@@ -643,9 +626,13 @@
   height: 122px;
   opacity: 0;
   z-index: 9;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: grab;
   transform: translate(40px, -40px) rotate(18deg);
+  transition: transform 0.1s ease, opacity 0.3s ease;
 }
+.knife:active { cursor: grabbing; }
+.cake.is-wished .knife { opacity: 1; }
 .knife::before {
   content: "";
   position: absolute;
@@ -822,6 +809,16 @@
   opacity: 0.75;
 }
 .mic-cancel:hover { opacity: 1; }
+
+/* cake hint (mic / shake / tap prompt) */
+.cake-hint {
+  margin: 10px auto 2px;
+  font-family: var(--font-hand);
+  font-size: clamp(13px, 2vw, 15px);
+  text-align: center;
+  color: color-mix(in srgb, var(--t-deep) 60%, transparent);
+  opacity: 0.9;
+}
 
 /* ---- side column: polaroid + love note ---- */
 .card-side {
@@ -1306,10 +1303,6 @@
   25% { transform: rotate(-0.8deg); }
   60% { transform: rotate(0.7deg); }
 }
-@keyframes balloon-bob {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -11px; }
-}
 @keyframes twinkle {
   0%, 100% { opacity: 0.28; transform: scale(0.9) rotate(0); }
   50% { opacity: 0.65; transform: scale(1.08) rotate(8deg); }
@@ -1323,6 +1316,201 @@
   0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
   20% { opacity: 0.95; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -90px) scale(1.1); }
+}
+
+/* ---- gift box (unwrap → balloons + teddy & chocolates + Happy Birthday) ---- */
+.gift-section {
+  width: min(620px, calc(100% - 48px));
+  margin: 26px auto 0;
+  padding: 26px 22px 24px;
+  text-align: center;
+  overflow: visible;
+}
+.gift-stage {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 10px; padding: 40px 0 2px;
+}
+/* wrap holds the box; balloons overflow upward out of it */
+.gift-wrap {
+  position: relative;
+  width: min(250px, 80vw);
+  margin: 0 auto;
+}
+.gift-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  background: linear-gradient(135deg, #f7a8c1 0%, #e893a8 55%, #d97b96 100%);
+  border-radius: 14px;
+  box-shadow: 0 22px 44px -14px rgba(130, 55, 80, 0.5);
+  overflow: hidden;
+  z-index: 2;
+  transition: transform 0.55s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.gift-box.is-opened { transform: scale(0.92); }
+
+.gift-top {
+  position: absolute; inset: 0 -7px -7px;
+  background: linear-gradient(135deg, #e893a8 0%, #d97b96 100%);
+  border-radius: 14px 14px 0 0;
+  z-index: 4;
+  transform-origin: top;
+  transition: transform 0.55s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.4s ease;
+}
+.gift-box.is-opened .gift-top { transform: translateY(-34px) scale(0.96, 0.5); opacity: 0; }
+
+.gift-side-left, .gift-side-right {
+  position: absolute; top: 18px; bottom: 18px; width: 44%;
+  background: rgba(0,0,0,0.07); z-index: 3;
+}
+.gift-side-left { left: 6%; border-radius: 10px 0 0 10px; }
+.gift-side-right { right: 6%; border-radius: 0 10px 10px 0; }
+
+.gift-ribbon-v, .gift-ribbon-h {
+  position: absolute; background: #c00000; z-index: 5;
+  box-shadow: inset 0 -1px 0 rgba(90, 0, 0, 0.35), 0 1px 0 rgba(255,255,255,0.45);
+  border-radius: 2px;
+  transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.gift-ribbon-v { left: 50%; top: 0; bottom: 0; width: 20px; transform: translateX(-50%); }
+.gift-ribbon-h { top: 50%; left: 0; right: 0; height: 20px; transform: translateY(-50%); }
+.gift-box.is-opened .gift-ribbon-v,
+.gift-box.is-opened .gift-ribbon-h { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+
+.gift-bow {
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  width: 76px; height: 48px; z-index: 6;
+  transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.gift-box.is-opened .gift-bow { opacity: 0; transform: translateX(-50%) scale(0.3) rotate(-14deg); }
+
+.bow-loop {
+  position: absolute; background: #ff1a1a;
+  border-radius: 52% 52% 38% 38% / 52% 52% 40% 40%;
+  box-shadow: inset 0 -5px 0 rgba(110, 0, 0, 0.45), 0 3px 6px rgba(0,0,0,0.15);
+}
+.bow-loop--l { left: 0; top: 6px; width: 30px; height: 30px; transform: rotate(-22deg) translate(-7px, 0); }
+.bow-loop--r { right: 0; top: 6px; width: 30px; height: 30px; transform: rotate(22deg) translate(7px, 0); }
+.bow-loop--t { left: 50%; top: -6px; width: 36px; height: 24px; transform: translateX(-50%) rotate(0); border-radius: 50% 50% 30% 30%; }
+.bow-knot {
+  position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
+  width: 22px; height: 22px; background: #d00000; border-radius: 50%;
+  box-shadow: 0 2px 0 #8a0000, inset 0 1px 0 rgba(255,255,255,0.5); z-index: 7;
+}
+
+.gift-open-btn {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 10; padding: 14px 28px; border: 0; border-radius: 14px;
+  background: rgba(255,255,255,0.92); color: #7a0000; font-family: var(--font-hand);
+  font-size: 17px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 12px 26px -10px rgba(0,0,0,0.35);
+  transition: transform 0.18s ease, background 0.2s ease;
+}
+.gift-open-btn:active { transform: translate(-50%, -50%) scale(0.94); }
+
+.gift-inner {
+  position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none;
+  transition: opacity 0.55s ease;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 14px; box-sizing: border-box;
+}
+.gift-box.is-opened .gift-inner { opacity: 1; pointer-events: auto; z-index: 6; }
+
+.gift-treat-wrap { margin: 6px 0 0; display: inline-block; }
+.gift-treat {
+  width: auto; height: min(238px, 50vh); max-width: 100%; display: block;
+  opacity: 0; transform: scale(0.7) rotate(-5deg) translateY(18px);
+  transition: opacity 0.7s ease, transform 0.85s cubic-bezier(0.2, 1, 0.3, 1);
+  filter: drop-shadow(0 18px 34px rgba(0,0,0,0.4));
+}
+.gift-box.is-opened .gift-treat.is-revealed {
+  opacity: 1; transform: scale(1) rotate(0) translateY(0);
+}
+
+/* balloons escape the box: container sits outside the clipped .gift-box */
+.balloons {
+  position: absolute;
+  left: 0; right: 0;
+  top: 0; bottom: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 9;
+}
+.gift-balloon {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 30px; height: 38px;
+  border-radius: 52% 52% 46% 46% / 54% 54% 44% 44%;
+  opacity: 0;
+  transform: translate(-50%, 0) scale(0.35);
+  box-shadow: 0 8px 14px -5px rgba(0, 0, 0, 0.35);
+  will-change: transform, opacity;
+  animation: gift-balloon-rise 2.6s cubic-bezier(0.18, 0.9, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+.gift-balloon::before {
+  content: "";
+  position: absolute; left: 22%; top: 16%;
+  width: 34%; height: 30%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+}
+.gift-balloon::after {
+  content: "";
+  position: absolute; left: 50%; bottom: -13px; transform: translateX(-50%);
+  width: 1px; height: 16px;
+  background: rgba(90, 60, 70, 0.45);
+}
+@keyframes gift-balloon-rise {
+  0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.35) rotate(0deg); }
+  12%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, -340px)) scale(1.12) rotate(var(--rot, 6deg)); }
+}
+
+.gift-message {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: min(360px, 92vw);
+  z-index: 12;
+  pointer-events: none;
+  text-align: center;
+}
+.gift-message[hidden] { display: none; }
+.gift-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 6.4vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #7a0000;
+  margin: 0 0 6px;
+  text-shadow:
+    0 2px 0 rgba(255,255,255,0.7),
+    0 10px 22px rgba(122, 0, 0, 0.28);
+}
+.gift-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(26px) scale(0.7);
+  transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.16, 1.4, 0.3, 1);
+  will-change: transform, opacity;
+}
+.gift-sub {
+  font-family: var(--font-hand);
+  font-size: clamp(15px, 3vw, 18px);
+  color: #6a3a50;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s;
+}
+.gift-message.is-shown .gift-sub { opacity: 1; transform: translateY(0); }
+.gift-hint {
+  margin: 10px 0 0; font-family: var(--font-hand); font-size: clamp(13px, 2vw, 15px);
+  color: color-mix(in srgb, var(--t-deep) 55%, transparent);
 }
 
 /* ---- responsive card ---- */
@@ -1373,9 +1561,6 @@
 }
 @media (max-width: 460px) {
   .card-from { font-size: 19px; }
-  .card-decor .balloon { opacity: 0.28; }
-  .balloon-one { left: -3%; }
-  .balloon-two { right: -2%; }
   .age-pill { font-size: 10.5px; }
   .letter-paper { padding: 34px 21px 30px; }
   .letter-message { font-size: 19px; }
@@ -1417,4 +1602,428 @@ body.is-locked { overflow: hidden; }
   border-bottom: 1px solid color-mix(in srgb, var(--t-deep) 40%, transparent);
 }
 .demo-banner a:hover { opacity: 0.72; }
+
+/* ---- floating sparkles on card page (noticeable, mobile-friendly) ---- */
+.card-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.card-sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(255, 250, 244, 1), 0 0 24px rgba(240, 180, 200, 0.6);
+  opacity: 0;
+  animation: sparkle-float 5s linear infinite;
+}
+
+@keyframes sparkle-float {
+  0% { transform: translateY(110vh) scale(0.3); opacity: 0; }
+  15% { opacity: 0.95; }
+  85% { opacity: 0.95; }
+  100% { transform: translateY(-140px) scale(1.2); opacity: 0; }
+}
+
+/* =========================================================
+   LIVE / MAGICAL TOUCHES — visible, mobile-friendly
+   ========================================================= */
+
+/* ---- soft parallax background gradient (shifts between pastel themes) ---- */
+body.live-bg {
+  background: linear-gradient(-45deg, #fff7f2, #f7ecff, #eaf7f0, #fff1f6, #f2ecff, #fff7f2);
+  background-size: 500% 500%;
+  animation: bg-drift 18s ease infinite;
+}
+
+@keyframes bg-drift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  body.live-bg { animation: none; background: #fff7f2; }
+  .sparkle { display: none !important; }
+  .shooting-star { display: none !important; }
+  .wish-bubble { display: none !important; }
+  .music-note { display: none !important; }
+  .page-transition { transition: none !important; }
+  .card-sparkle { display: none !important; }
+  .gift-balloon { animation: none !important; display: none !important; }
+  .gift-letter { transition: none !important; opacity: 1 !important; transform: none !important; }
+  .gift-treat { transition: none !important; }
+}
+
+/* ---- glassmorphism panels (frosted glass, visible) ---- */
+.glass-panel {
+  background: rgba(255, 253, 248, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 2px solid color-mix(in srgb, var(--t-accent, #dd7f99) 35%, transparent);
+  border-radius: var(--radius, 28px);
+  box-shadow:
+    0 24px 60px -34px rgba(122, 61, 83, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ---- sparkle cursor trail (mouse only) ---- */
+.sparkle-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 240, 245, 1);
+  pointer-events: none;
+  opacity: 0;
+  animation: sparkle-fade 1.2s ease-out forwards;
+  transform: scale(0.7);
+}
+
+@keyframes sparkle-fade {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+  50% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1.2); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
+}
+
+/* ---- page transitions ---- */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--t-deep, #dd7f99) 12%, #fffdf8);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  transition: opacity 0.45s ease;
+}
+
+.page-transition.is-active {
+  opacity: 1;
+}
+
+.view-fade-in {
+  animation: fade-in-up 0.7s ease both;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- polaroid gentle tilt on hover (mouse) ---- */
+.polaroid:hover {
+  transform: rotate(-1.5deg) scale(1.02);
+  z-index: 5;
+}
+
+.polaroid {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: none) {
+  .polaroid:hover { transform: none; }
+}
+
+/* ---- candle flame hover flicker ---- */
+.candle:hover .flame {
+  animation: flame-flicker 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes flame-flicker {
+  0% { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1.12) rotate(2deg); }
+}
+
+/* ---- music notes bounce while melody plays ---- */
+.music-note {
+  position: fixed;
+  pointer-events: none;
+  z-index: 40;
+  font-size: 20px;
+  opacity: 0;
+  animation: note-float 2.2s ease-out forwards;
+  user-select: none;
+}
+
+@keyframes note-float {
+  0% { opacity: 0; transform: translateY(0) scale(0.8); }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; transform: translateY(-40px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-70px) scale(0.8); }
+}
+
+/* ---- shooting star (wish on blow) ---- */
+.shooting-star {
+  position: fixed;
+  top: -60px;
+  left: 10%;
+  width: 3px;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, #fffaf4, #ffd9c8);
+  box-shadow: 0 0 20px #fffaf4, 0 0 40px rgba(255, 217, 200, 0.6);
+  transform: rotate(25deg) translateX(0);
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+}
+
+.shooting-star.is-shooting {
+  animation: shoot-across 1.8s ease-out forwards;
+}
+
+@keyframes shoot-across {
+  0% { opacity: 0; transform: rotate(25deg) translateX(0) translateY(0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(25deg) translateX(300px) translateY(220px); }
+}
+
+/* ---- wish bubble above cake ---- */
+.wish-bubble {
+  position: absolute;
+  top: -55px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #fffaf4;
+  border: 2px solid color-mix(in srgb, var(--t-accent, #dd7f99) 60%, transparent);
+  color: var(--t-deep, #dd7f99);
+  font-family: var(--font-hand);
+  font-size: 17px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+  box-shadow: 0 16px 32px -12px rgba(122, 61, 83, 0.35);
+  white-space: nowrap;
+}
+
+.wish-bubble.is-showing {
+  animation: wish-pop 1.8s ease forwards;
+}
+
+@keyframes wish-pop {
+  0% { opacity: 0; transform: translateX(-50%) translateY(12px) scale(0.7); }
+  30% { opacity: 1; transform: translateX(-50%) translateY(-8px) scale(1.1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-22px) scale(0.9); }
+}
+
+/* ---- envelope seal animation on submit ---- */
+.envelope-seal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 120px;
+  height: 120px;
+  border: 4px solid color-mix(in srgb, var(--t-accent, #dd7f99) 70%, transparent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+}
+
+.envelope-seal.is-sealing {
+  animation: seal-pop 1.2s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+@keyframes seal-pop {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  40% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* ---- heart pop for love counter ---- */
+.heart-pop {
+  display: inline-block;
+  animation: heart-bounce 0.9s ease forwards;
+  transform-origin: center;
+}
+
+@keyframes heart-bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.4) rotate(8deg); }
+  60% { transform: scale(0.9) rotate(-4deg); }
+  100% { transform: scale(1); }
+}
+
+/* ---- brand glow pulse ---- */
+.brand-glow {
+  animation: brand-pulse 4s ease-in-out infinite;
+}
+
+@keyframes brand-pulse {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(221, 127, 153, 0.4)); }
+  50% { filter: drop-shadow(0 0 14px rgba(221, 127, 153, 0.55)); }
+}
+
+/* ---- footer "Made with ♡" color cycling ---- */
+.footer-love {
+  animation: love-color 6s ease-in-out infinite;
+}
+
+@keyframes love-color {
+  0%, 100% { color: var(--rose-deep, #b24e6d); }
+  50% { color: var(--t-accent, #dd7f99); }
+}
+
+/* ---- petal click hint ---- */
+.petal-hint {
+  font-family: var(--font-hand);
+  font-size: clamp(13px, 2vw, 15px);
+  color: color-mix(in srgb, var(--t-deep, #dd7f99) 50%, transparent);
+  text-align: center;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   SCRAPBOOK SECTION — memories
+   ========================================================= */
+
+.memory-section {
+  width: min(920px, calc(100% - 48px));
+  margin: 26px auto 0;
+  padding: clamp(26px, 4vw, 40px);
+}
+.section-heading {
+  margin-bottom: 22px;
+  text-align: center;
+}
+.section-heading .eyebrow {
+  justify-content: center;
+  margin-bottom: 6px;
+  color: var(--t-deep);
+}
+.section-heading h2 {
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+/* ---- memory timeline (future scrapbook) ---- */
+.memory-timeline {
+  display: grid;
+  gap: 16px;
+}
+.memory-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.memory-item img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.memory-caption {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  color: var(--t-deep);
+}
+
+/* ---- reaction box ---- */
+.reaction-section {
+  width: min(760px, calc(100% - 48px));
+  margin: 30px auto 12px;
+  padding: 28px clamp(20px, 4vw, 32px);
+  text-align: center;
+}
+.reaction-kicker {
+  margin-bottom: 16px;
+  font-family: var(--font-hand);
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  color: var(--t-deep);
+}
+.reaction-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.reaction-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 1px solid color-mix(in srgb, var(--t-accent) 34%, transparent);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--t-ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.reaction-btn span[aria-hidden] { font-size: 17px; }
+.reaction-btn:hover,
+.reaction-btn:focus-visible {
+  transform: translateY(-2px) scale(1.03);
+  border-color: var(--t-accent);
+}
+.reaction-btn.is-sent {
+  border-color: var(--t-accent);
+  background: color-mix(in srgb, var(--t-accent) 26%, #fff);
+}
+.reaction-note {
+  min-height: 1.5em;
+  margin-top: 14px;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--t-deep);
+}
+
+/* ---- midnight overrides ---- */
+.card-page.theme-midnight.card-glass::before {
+  background: rgba(10, 15, 26, 0.55);
+}
+.theme-midnight .glass-panel,
+.theme-midnight .paper-panel {
+  background:
+    radial-gradient(500px 280px at 100% 0%, rgba(192, 132, 252, 0.14), transparent 65%),
+    rgba(18, 24, 51, 0.78);
+  border-color: rgba(192, 132, 252, 0.28);
+  box-shadow: 0 30px 70px -46px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--t-ink);
+}
+.theme-midnight .reaction-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(192, 132, 252, 0.35);
+  color: var(--t-ink);
+}
+.theme-midnight .memory-item { background: rgba(255, 255, 255, 0.07); }
+
+/* ---- small screens ---- */
+@media (max-width: 720px) {
+  .memory-section,
+  .reaction-section {
+    width: calc(100% - 28px);
+  }
+  .memory-item { grid-template-columns: 84px 1fr; }
+}
 

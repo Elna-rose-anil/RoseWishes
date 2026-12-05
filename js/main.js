@@ -10,7 +10,13 @@ import {
   rainConfetti,
   burstConfetti,
   floatHearts,
-  audio
+  audio,
+  initSparkleTrail,
+  shootStar,
+  showWishBubble,
+  toggleMusicNotes,
+  initPetalClick,
+  createFloatingSparkles
 } from './party.js';
 import { createCake } from './cake.js';
 
@@ -21,6 +27,20 @@ const CARD_PATH = /^\/c\/([a-f0-9]{12})$/;
 const CREATED_PATH = /^\/created\/([a-f0-9]{12})$/;
 const VIEWS = ['landingView', 'creatorView', 'sentView', 'cardView', 'loadingView', 'errorView'];
 const FONTS = ['caveat', 'dancing', 'playfair', 'quicksand', 'courier'];
+const THEMES = [
+  'cream-garden',
+  'pastel-scrapbook',
+  'lavender-bloom',
+  'retro-polaroid',
+  'warm-gold',
+  'midnight',
+  'blush',
+  'lavender',
+  'mint',
+  'peach',
+  'sky'
+];
+const DEFAULT_THEME = 'lavender-bloom';
 const FONT_FAMILIES = {
   caveat: 'var(--font-hand)',
   dancing: 'var(--font-script)',
@@ -42,7 +62,7 @@ const lightboxState = { photos: [], caption: '', index: 0 };
 
 const creator = {
   ready: false,
-  theme: 'blush',
+  theme: 'lavender-bloom',
   font: 'caveat',
   candles: 5,
   photos: []
@@ -120,7 +140,7 @@ const DEMO_CARD = {
   message:
     'Happy birthday to the person who makes ordinary Tuesdays feel like something worth remembering. Thank you for the terrible jokes, the long talks, and the way you always know when someone needs a little extra love.\n\nI hope this year is gentle with you. I hope it brings you slow mornings, good news, and at least one ridiculous adventure. And I hope you always know how deeply you are loved.\n\nNow make a wish — a good one.',
   font: 'caveat',
-  theme: 'blush',
+  theme: 'lavender-bloom',
   candles: 5,
   caption: 'us, always',
   photos: demoPhotos,
@@ -130,6 +150,14 @@ const DEMO_CARD = {
 /* ---------- boot ---------- */
 
 initPetals();
+initSparkleTrail();
+initPetalClick();
+
+const overlay = document.createElement('div');
+overlay.id = 'pageTransition';
+overlay.className = 'page-transition';
+document.body.appendChild(overlay);
+
 wireNavigation();
 wireLightbox();
 wireShareButtons();
@@ -145,6 +173,9 @@ async function route() {
   closeLightbox();
   hideFormError();
 
+  const overlay = document.getElementById('pageTransition');
+  if (overlay) overlay.classList.add('is-active');
+
   if (path === '/') {
     showView('landingView');
     setAmbient(true);
@@ -152,6 +183,7 @@ async function route() {
     rainConfetti(0);
     document.title = 'Rose Wishes — birthday cards that feel like a hug';
     scrollToTop();
+    if (overlay) setTimeout(() => overlay.classList.remove('is-active'), 450);
     if (location.hash) {
       const target = safeQuery(location.hash);
       if (target) {
@@ -168,6 +200,7 @@ async function route() {
     initCreator();
     document.title = 'make a birthday card · Rose Wishes';
     scrollToTop();
+    if (overlay) setTimeout(() => overlay.classList.remove('is-active'), 450);
     return;
   }
 
@@ -176,9 +209,11 @@ async function route() {
     setAmbient(false);
     clearPetals();
     audio.disable();
+    toggleMusicNotes(false);
     document.title = 'a sample birthday card · Rose Wishes';
     scrollToTop();
     renderCard({ ...DEMO_CARD }, { demo: true });
+    if (overlay) setTimeout(() => overlay.classList.remove('is-active'), 450);
     return;
   }
 
@@ -186,6 +221,7 @@ async function route() {
     showView('landingView');
     setAmbient(true);
     scrollToTop();
+    if (overlay) setTimeout(() => overlay.classList.remove('is-active'), 450);
     return;
   }
 
@@ -213,6 +249,7 @@ async function route() {
       }
       setAmbient(true);
       showSent(card, id);
+      if (overlay) setTimeout(() => overlay.classList.remove('is-active'), 450);
     } catch {
       if (token !== routeToken) return;
       showError(
@@ -242,6 +279,7 @@ async function route() {
       }
       showView('cardView');
       renderCard(card, { demo: false });
+      if (overlay) setTimeout(() => overlay.classList.remove('is-active'), 450);
     } catch {
       if (token !== routeToken) return;
       showError(
@@ -256,6 +294,7 @@ async function route() {
     'This page floated away.',
     'The link might be mistyped. But there are still birthday cards to make, and people to love.'
   );
+  if (overlay) setTimeout(() => overlay.classList.remove('is-active'), 450);
 }
 
 function normalizePath(pathname) {
@@ -327,10 +366,32 @@ function renderCard(card, { demo = false } = {}) {
   mount.appendChild(fragment);
 
   const page = mount.querySelector('#cardPage');
-  const theme = ['blush', 'lavender', 'mint', 'peach', 'sky'].includes(card.theme)
-    ? card.theme
-    : 'blush';
-  if (page) page.classList.add(`theme-${theme}`);
+  const theme = THEMES.includes(card.theme) ? card.theme : DEFAULT_THEME;
+  if (page) page.classList.add(`theme-${theme}`, 'card-glass');
+  createFloatingSparkles(page, 18);
+
+  /* ---- light / dark theme toggle ---- */
+  const themeToggle = mount.querySelector('#themeToggle');
+  const lightTheme = theme === 'midnight' ? DEFAULT_THEME : theme;
+  let isDark = theme === 'midnight';
+
+  const paintThemeToggle = () => {
+    if (!themeToggle) return;
+    const icon = themeToggle.querySelector('.theme-icon');
+    if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeToggle.title = isDark ? 'Light mode' : 'Dark mode';
+  };
+
+  if (themeToggle) {
+    paintThemeToggle();
+    themeToggle.addEventListener('click', () => {
+      isDark = !isDark;
+      for (const name of THEMES) page.classList.remove(`theme-${name}`);
+      page.classList.add(isDark ? 'theme-midnight' : `theme-${lightTheme}`);
+      paintThemeToggle();
+    });
+  }
 
   const name = card.name || 'you';
   const from = card.from || '';
@@ -456,10 +517,12 @@ function renderCard(card, { demo = false } = {}) {
     musicToggle.addEventListener('click', async () => {
       if (audio.isEnabled) {
         audio.disable();
+        toggleMusicNotes(false);
         updateMusicUI(false);
         return;
       }
       const ok = await audio.enable();
+      if (ok) toggleMusicNotes(true);
       updateMusicUI(ok);
       if (!ok) toast('your browser muted this card — try tapping again');
     });
@@ -487,8 +550,8 @@ function renderCard(card, { demo = false } = {}) {
       content.inert = false;
       content.removeAttribute('aria-hidden');
 
-      startShower({ count: 80, duration: 9000 });
-      rainConfetti(30);
+      startShower({ count: 120, duration: 11000 });
+      rainConfetti(70);
 
       setTimeout(() => {
         intro.hidden = true;
@@ -509,25 +572,29 @@ function renderCard(card, { demo = false } = {}) {
     candles,
     els: {
       cake: mount.querySelector('#cake'),
+      cakeStage: mount.querySelector('#cakeStage'),
       candlesWrap: mount.querySelector('#candles'),
       statusEl: mount.querySelector('#cakeStatus'),
+      cakeHint: mount.querySelector('#cakeHint'),
       cakeActions: mount.querySelector('#cakeActions'),
       blowBtn: mount.querySelector('#blowBtn'),
       micBtn: mount.querySelector('#micBtn'),
       micHud: mount.querySelector('#micHud'),
       micLevel: mount.querySelector('#micLevel'),
       micCancel: mount.querySelector('#micCancel'),
+      shakeBtn: mount.querySelector('#shakeBtn'),
+      knife: mount.querySelector('#knife'),
       cutRow: mount.querySelector('#cutRow'),
       cutBtn: mount.querySelector('#cutBtn'),
       sliceNote: mount.querySelector('#sliceNote')
     },
     onWish: () => {
       rainConfetti(80);
+      shootStar();
       const cakeEl = mount.querySelector('#cake');
-      if (cakeEl) {
-        const box = cakeEl.getBoundingClientRect();
-        floatHearts(box.left + box.width / 2, box.top + box.height * 0.3, 10);
-      }
+      const box = cakeEl.getBoundingClientRect();
+      showWishBubble(box.left + box.width / 2, box.top - 10, 'your wish is on its way ✦');
+      floatHearts(box.left + box.width / 2, box.top + box.height * 0.3, 10);
     },
     onCut: () => {
       rainConfetti(45);
@@ -536,6 +603,81 @@ function renderCard(card, { demo = false } = {}) {
     onMicError: (message) => toast(message)
   });
   state.cakeCtl = cakeCtl;
+
+  /* wrapped gift — open to release balloons + teddy & chocolates + animated wish */
+  const giftOpenBtn = mount.querySelector('#giftOpenBtn');
+  const giftBox = mount.querySelector('#giftBox');
+  const giftInner = mount.querySelector('#giftInner');
+  const giftBalloons = mount.querySelector('#giftBalloons');
+  const giftMessage = mount.querySelector('#giftMessage');
+  const giftTreat = mount.querySelector('#giftTreat');
+  const giftHint = mount.querySelector('#giftHint');
+
+  if (giftOpenBtn && giftBox && giftInner) {
+    let giftOpened = false;
+    const openGift = () => {
+      if (giftOpened) return;
+      giftOpened = true;
+      giftBox.classList.add('is-opened');
+      if (giftHint) giftHint.hidden = true;
+      giftOpenBtn.hidden = true;
+      giftInner.hidden = false;
+      if (giftTreat) giftTreat.classList.add('is-revealed');
+      setTimeout(() => { flyGiftBalloons(); }, 220);
+      setTimeout(() => {
+        giftMessage.hidden = false;
+        animateHappyBirthday();
+      }, 700);
+      rainConfetti(90);
+      shootStar();
+      floatHearts(window.innerWidth / 2, window.innerHeight * 0.42, 14);
+      audio.playChime();
+    };
+
+    const flyGiftBalloons = () => {
+      const colors = ['#ff5a8a', '#ffb3c1', '#ffd3b6', '#b5ead7', '#c7ceea', '#ffb7b2', '#e4c1f9'];
+      const count = 6;
+      for (let i = 0; i < count; i += 1) {
+        const b = document.createElement('div');
+        b.className = 'gift-balloon';
+        b.style.background = colors[i % colors.length];
+        const dx = (i - (count - 1) / 2) * 46 + (Math.random() * 20 - 10);
+        const dy = -260 - Math.random() * 130;
+        const rot = Math.random() * 20 - 10;
+        b.style.setProperty('--dx', `${dx}px`);
+        b.style.setProperty('--dy', `${dy}px`);
+        b.style.setProperty('--rot', `${rot}deg`);
+        b.style.setProperty('--delay', `${i * 0.09}s`);
+        giftBalloons.appendChild(b);
+        setTimeout(() => b.remove(), 3400);
+      }
+    };
+
+    const animateHappyBirthday = () => {
+      const title = giftMessage.querySelector('.gift-title');
+      if (!title) return;
+      const text = title.textContent.trim();
+      title.textContent = '';
+      [...text].forEach((ch, i) => {
+        const span = document.createElement('span');
+        span.className = 'gift-letter';
+        span.textContent = ch === ' ' ? '\u00a0' : ch;
+        span.style.transitionDelay = `${0.15 + i * 0.055}s`;
+        title.appendChild(span);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          span.style.opacity = '1';
+          span.style.transform = 'translateY(0) scale(1)';
+        }));
+      });
+      giftMessage.classList.add('is-shown');
+    };
+
+    giftOpenBtn.addEventListener('click', openGift);
+    giftOpenBtn.addEventListener('touchstart', (event) => {
+      event.preventDefault();
+      openGift();
+    }, { passive: false });
+  }
 
   /* little love button */
   const loveButton = mount.querySelector('#sendLoveBtn');
@@ -561,6 +703,36 @@ function renderCard(card, { demo = false } = {}) {
     });
   }
 
+  /* ---- reaction box ---- */
+  const reactionRow = mount.querySelector('#reactionRow');
+  const reactionNote = mount.querySelector('#reactionNote');
+  const reactions = [
+    { emoji: '💖', label: 'love' },
+    { emoji: '🥳', label: 'celebrate' },
+    { emoji: '🥹', label: 'happy tears' },
+    { emoji: '🎂', label: 'cake' }
+  ];
+  if (reactionRow) {
+    reactions.forEach((reaction) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'reaction-btn';
+      button.innerHTML = `<span aria-hidden="true">${reaction.emoji}</span><span>${reaction.label}</span>`;
+      button.addEventListener('click', () => {
+        button.classList.add('is-sent');
+        const box = button.getBoundingClientRect();
+        floatHearts(box.left + box.width / 2, box.top, 6);
+        audio.playChime();
+        if (reactionNote) {
+          reactionNote.textContent = from
+            ? `your ${reaction.label} floated back to ${from} ♡`
+            : `your ${reaction.label} floated back with love ♡`;
+        }
+      });
+      reactionRow.appendChild(button);
+    });
+  }
+
   document.title = `A birthday card for ${name} ♡ | Rose Wishes`;
   scrollToTop();
 }
@@ -569,6 +741,8 @@ function setText(root, selector, value) {
   const el = root.querySelector(selector);
   if (el) el.textContent = value;
 }
+
+
 
 function applyLetterFont(element, font) {
   if (!element) return;
@@ -1045,6 +1219,14 @@ async function submitCard(event) {
 
     const created = { id: data.id, ...payload };
     state.lastCreated = created;
+
+    const seal = document.createElement('div');
+    seal.className = 'envelope-seal';
+    seal.textContent = '♡';
+    document.body.appendChild(seal);
+    requestAnimationFrame(() => seal.classList.add('is-sealing'));
+    setTimeout(() => seal.remove(), 1300);
+
     history.pushState({}, '', `/created/${data.id}`);
     showSent(created, data.id);
   } catch (error) {

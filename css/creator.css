@@ -211,6 +211,24 @@
 .dots-sky i:nth-child(1) { background: #d5e8ff; }
 .dots-sky i:nth-child(2) { background: #82abdc; }
 .dots-sky i:nth-child(3) { background: #ffe7ef; }
+.dots-midnight i:nth-child(1) { background: #c084fc; }
+.dots-midnight i:nth-child(2) { background: #f472b6; }
+.dots-midnight i:nth-child(3) { background: #fbcfe8; }
+.dots-cream-garden i:nth-child(1) { background: #f6d9d3; }
+.dots-cream-garden i:nth-child(2) { background: #b39bd4; }
+.dots-cream-garden i:nth-child(3) { background: #f8edc6; }
+.dots-pastel-scrapbook i:nth-child(1) { background: #ffe3ea; }
+.dots-pastel-scrapbook i:nth-child(2) { background: #cfe6da; }
+.dots-pastel-scrapbook i:nth-child(3) { background: #ffe9b8; }
+.dots-lavender-bloom i:nth-child(1) { background: #ece0f8; }
+.dots-lavender-bloom i:nth-child(2) { background: #b49ad9; }
+.dots-lavender-bloom i:nth-child(3) { background: #f0e6ff; }
+.dots-retro-polaroid i:nth-child(1) { background: #f3e2cf; }
+.dots-retro-polaroid i:nth-child(2) { background: #d98a6a; }
+.dots-retro-polaroid i:nth-child(3) { background: #cfe3d8; }
+.dots-warm-gold i:nth-child(1) { background: #f4e6c6; }
+.dots-warm-gold i:nth-child(2) { background: #d4a545; }
+.dots-warm-gold i:nth-child(3) { background: #fbeec9; }
 
 /* cake options */
 .cake-options {
@@ -809,3 +827,4 @@
 @keyframes spin-slow {
   to { transform: rotate(360deg); }
 }
+

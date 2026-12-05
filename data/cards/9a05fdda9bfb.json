@@ -1,0 +1,1 @@
+{"name":"Quiz Test","age":null,"from":"Sam","message":"Testing quiz persistence.","font":"caveat","theme":"warm-gold","candles":5,"caption":"","photos":[],"music":true,"openWhen":{},"quiz":{"question":"Where did we meet?","correct":"the library","wrong":["a party","the beach"]},"createdAt":"2026-12-05T06:29:01.009Z"}

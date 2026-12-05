@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="/css/card.css" />
   <link rel="stylesheet" href="/css/creator.css" />
 </head>
-<body>
+<body class="live-bg">
 
 <div class="page-atmosphere" aria-hidden="true">
   <span class="atmo-blob blob-one"></span>
@@ -36,7 +36,7 @@
   <div class="page-shell">
 
     <header class="topbar container">
-      <a class="brand" href="/" data-link aria-label="Rose Wishes home">
+      <a class="brand brand-glow" href="/" data-link aria-label="Rose Wishes home">
         Rose <span class="brand-amp">Wishes</span>
       </a>
       <nav class="topnav">
@@ -161,7 +161,7 @@
 
     <footer class="site-footer container">
       <p class="brand brand-small">Rose <span class="brand-amp">Wishes</span></p>
-      <p>birthday cards, made with petals, sugar &amp; a little bit of code.</p>
+      <p class="footer-love">made with <span aria-hidden="true">♡</span>, petals, sugar &amp; a little bit of code.</p>
       <p class="footer-fine">made for the people you love · no accounts, no fuss</p>
     </footer>
   </div>
@@ -171,7 +171,7 @@
 <section class="view creator-view" id="creatorView" hidden>
   <div class="page-shell">
     <header class="topbar container">
-      <a class="brand" href="/" data-link aria-label="Rose Wishes home">
+      <a class="brand brand-glow" href="/" data-link aria-label="Rose Wishes home">
         Rose <span class="brand-amp">Wishes</span>
       </a>
       <a class="nav-link back-link" href="/" data-link><span aria-hidden="true">←</span> back home</a>
@@ -185,7 +185,7 @@
       </div>
 
       <div class="creator-grid">
-        <form class="form-panel" id="cardForm" novalidate autocomplete="off">
+        <form class="form-panel glass-panel" id="cardForm" novalidate autocomplete="off">
 
           <section class="form-block">
             <div class="block-head">
@@ -220,25 +220,29 @@
               </div>
             </div>
             <div class="theme-grid" id="themeGrid" role="radiogroup" aria-label="Card colour theme">
-              <button class="theme-option is-active" type="button" data-theme="blush" aria-pressed="true">
-                <span class="theme-dots dots-blush"><i></i><i></i><i></i></span>
-                strawberry milk
+              <button class="theme-option" type="button" data-theme="cream-garden" aria-pressed="false">
+                <span class="theme-dots dots-cream-garden"><i></i><i></i><i></i></span>
+                cream garden
               </button>
-              <button class="theme-option" type="button" data-theme="lavender" aria-pressed="false">
-                <span class="theme-dots dots-lavender"><i></i><i></i><i></i></span>
-                lavender haze
+              <button class="theme-option" type="button" data-theme="pastel-scrapbook" aria-pressed="false">
+                <span class="theme-dots dots-pastel-scrapbook"><i></i><i></i><i></i></span>
+                pastel scrapbook
               </button>
-              <button class="theme-option" type="button" data-theme="mint" aria-pressed="false">
-                <span class="theme-dots dots-mint"><i></i><i></i><i></i></span>
-                mint sorbet
+              <button class="theme-option is-active" type="button" data-theme="lavender-bloom" aria-pressed="true">
+                <span class="theme-dots dots-lavender-bloom"><i></i><i></i><i></i></span>
+                lavender bloom
               </button>
-              <button class="theme-option" type="button" data-theme="peach" aria-pressed="false">
-                <span class="theme-dots dots-peach"><i></i><i></i><i></i></span>
-                peach fizz
+              <button class="theme-option" type="button" data-theme="retro-polaroid" aria-pressed="false">
+                <span class="theme-dots dots-retro-polaroid"><i></i><i></i><i></i></span>
+                retro polaroid
               </button>
-              <button class="theme-option" type="button" data-theme="sky" aria-pressed="false">
-                <span class="theme-dots dots-sky"><i></i><i></i><i></i></span>
-                blueberry sky
+              <button class="theme-option" type="button" data-theme="warm-gold" aria-pressed="false">
+                <span class="theme-dots dots-warm-gold"><i></i><i></i><i></i></span>
+                warm gold
+              </button>
+              <button class="theme-option" type="button" data-theme="midnight" aria-pressed="false">
+                <span class="theme-dots dots-midnight"><i></i><i></i><i></i></span>
+                midnight glass
               </button>
             </div>
           </section>
@@ -349,7 +353,7 @@
               <span>a little preview</span>
               <span class="preview-sparkle" aria-hidden="true">✦</span>
             </div>
-            <div class="preview-card theme-blush" id="previewCard">
+            <div class="preview-card theme-lavender-bloom" id="previewCard">
               <span class="preview-tape" aria-hidden="true"></span>
               <p class="preview-kicker">happy birthday,</p>
               <h3 id="previewName">maya</h3>
@@ -381,7 +385,7 @@
 <section class="view sent-view" id="sentView" hidden>
   <div class="page-shell">
     <header class="topbar container">
-      <a class="brand" href="/" data-link aria-label="Rose Wishes home">
+      <a class="brand brand-glow" href="/" data-link aria-label="Rose Wishes home">
         Rose <span class="brand-amp">Wishes</span>
       </a>
       <a class="nav-link back-link" href="/" data-link><span aria-hidden="true">←</span> back home</a>
@@ -473,22 +477,22 @@
 
     <div class="card-content" id="cardContent">
       <div class="card-decor" aria-hidden="true">
-        <span class="balloon balloon-one"></span>
-        <span class="balloon balloon-two"></span>
-        <span class="balloon balloon-three"></span>
         <span class="card-sparkle sparkle-one">✦</span>
         <span class="card-sparkle sparkle-two">✧</span>
         <span class="card-sparkle sparkle-three">✦</span>
       </div>
 
       <header class="card-topbar">
-        <a class="brand brand-small" href="/" data-link>
+        <a class="brand brand-small brand-glow" href="/" data-link>
           Rose <span class="brand-amp">Wishes</span>
         </a>
         <div class="card-top-actions">
           <button class="music-toggle" id="musicToggle" type="button" aria-pressed="true" aria-label="Turn birthday music off">
             <span class="music-icon" aria-hidden="true">♪</span>
             <span class="music-label" id="musicLabel">music on</span>
+          </button>
+          <button class="music-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <span class="theme-icon" aria-hidden="true">🌙</span>
           </button>
           <a class="card-make-link" href="/create" data-link>make your own <span aria-hidden="true">♡</span></a>
         </div>
@@ -503,13 +507,13 @@
         </section>
 
         <div class="card-grid">
-          <section class="cake-panel paper-panel">
+          <section class="cake-panel paper-panel glass-panel">
             <div class="panel-head">
               <p class="panel-kicker">the most important part</p>
               <h2>make a wish</h2>
             </div>
 
-            <div class="cake-stage">
+            <div class="cake-stage" id="cakeStage">
               <div class="cake" id="cake">
                 <span class="cake-glow" aria-hidden="true"></span>
                 <div class="candles" id="candles" aria-label="Birthday candles"></div>
@@ -548,8 +552,11 @@
 
             <div class="cake-actions" id="cakeActions">
               <button class="btn btn-cake" id="blowBtn" type="button">blow the candles</button>
-              <button class="text-link mic-link" id="micBtn" type="button">or blow for real <span aria-hidden="true">🎤</span></button>
+              <button class="text-link mic-link" id="micBtn" type="button">blow into your mic <span aria-hidden="true">🎤</span></button>
+              <button class="text-link mic-link" id="shakeBtn" type="button">or shake your device <span aria-hidden="true">📱</span></button>
             </div>
+
+            <p class="cake-hint" id="cakeHint">blow into your mic, shake your device, or tap the candles!</p>
 
             <div class="mic-hud" id="micHud" hidden>
               <div class="mic-copy">
@@ -566,7 +573,7 @@
             </div>
           </section>
 
-          <aside class="card-side">
+          <aside class="card-side glass-panel">
             <div class="photo-gallery" id="photoGallery">
               <figure class="polaroid" id="polaroid">
                 <span class="tape tape-photo" aria-hidden="true"></span>
@@ -594,6 +601,21 @@
             </div>
           </aside>
         </div>
+
+        <section class="memory-section glass-panel" id="memorySection" hidden>
+          <div class="panel-head">
+            <p class="panel-kicker">our little scrapbook</p>
+            <h2>memories</h2>
+          </div>
+          <div class="memory-timeline" id="memoryTimeline"></div>
+        </section>
+
+        <section class="reaction-section glass-panel" id="reactionSection">
+          <p class="reaction-kicker">send a little something back</p>
+          <div class="reaction-row" id="reactionRow"></div>
+          <p class="reaction-note" id="reactionNote" aria-live="polite"></p>
+        </section>
+
         <section class="letter-section" id="letterSection">
           <div class="letter-paper" id="letterPaper">
             <span class="tape tape-letter" aria-hidden="true"></span>
@@ -618,10 +640,47 @@
           </div>
         </section>
 
+        <section class="gift-section glass-panel" id="giftSection">
+          <div class="panel-head">
+            <p class="panel-kicker">one last little thing</p>
+            <h2>a gift for you</h2>
+          </div>
+          <div class="gift-stage" id="giftStage">
+            <div class="gift-wrap" id="giftWrap">
+              <div class="gift-box" id="giftBox">
+                <div class="gift-top"></div>
+                <div class="gift-side gift-side-left"></div>
+                <div class="gift-side gift-side-right"></div>
+                <div class="gift-ribbon-v"></div>
+                <div class="gift-ribbon-h"></div>
+                <div class="gift-bow">
+                  <div class="bow-loop bow-loop--l"></div>
+                  <div class="bow-loop bow-loop--r"></div>
+                  <div class="bow-loop bow-loop--t"></div>
+                  <div class="bow-knot"></div>
+                </div>
+                <button class="gift-open-btn" id="giftOpenBtn" type="button">open gift <span aria-hidden="true">🎁</span></button>
+                <div class="gift-inner" id="giftInner" hidden>
+                  <div class="gift-treat-wrap">
+                    <img class="gift-treat" id="giftTreat" src="/assets/gift-teddy.svg" alt="A cuddly teddy bear holding a box of chocolates" />
+                  </div>
+                </div>
+              </div>
+              <!-- balloons + message live outside the clipped box so they can fly up freely -->
+              <div class="balloons" id="giftBalloons" aria-hidden="true"></div>
+              <div class="gift-message" id="giftMessage" hidden>
+                <h2 class="gift-title">Happy Birthday</h2>
+                <p class="gift-sub">a little something, just for you ♡</p>
+              </div>
+            </div>
+          </div>
+          <p class="gift-hint" id="giftHint">tap the gift to open it ♡</p>
+        </section>
+
         <footer class="card-end">
           <p class="card-end-note">wishing you a year as lovely as you are.</p>
           <a class="btn btn-primary" href="/create" data-link>make a card for someone you love <span aria-hidden="true">♡</span></a>
-          <p class="card-end-small">made with petals, sugar &amp; a little bit of code</p>
+          <p class="card-end-small footer-love">made with <span aria-hidden="true">♡</span>, petals, sugar &amp; a little bit of code</p>
         </footer>
       </main>
     </div>

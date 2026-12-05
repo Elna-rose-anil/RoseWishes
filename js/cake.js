@@ -9,6 +9,9 @@ const CANDLE_COLORS = [
   '#f4a9a0', '#d9b3e6', '#8fd1c0', '#f2b6cf'
 ];
 
+/* how sudden a motion (m/s^2) counts as a "shake" to blow the candles */
+const SHAKE_THRESHOLD = 14;
+
 const show = (el) => {
   if (el) el.hidden = false;
 };
@@ -25,7 +28,13 @@ export function createCake(options = {}) {
   let wished = false;
   let cutting = false;
   let cut = false;
+  /* drag-to-cut state */
+  let isDragging = false;
+  let enteredCake = false;
+  let crossedCake = false;
   let mic = null;
+  let shake = null;
+  let shakeHandler = null;
   let destroyed = false;
 
   const timers = new Set();
@@ -87,6 +96,7 @@ export function createCake(options = {}) {
   function blowSequence() {
     if (wished || destroyed) return;
     stopMic();
+    stopShake();
     const lit = candleButtons().filter((b) => !b.classList.contains('is-out'));
     if (!lit.length) {
       finishWish();
@@ -107,18 +117,83 @@ export function createCake(options = {}) {
     wished = true;
     remaining = 0;
     stopMic();
+    stopShake();
     if (els.cake) els.cake.classList.add('is-wished');
     setStatus('your wish is on its way ✦');
     hide(els.cakeActions);
     hide(els.micHud);
     show(els.cutRow);
+    showKnife();
+    if (els.cakeHint) els.cakeHint.textContent = 'drag the knife through the cake';
     audio.playChime();
     if (typeof options.onWish === 'function') options.onWish();
   }
 
   function cutCake() {
     if (!wished || cutting || cut || destroyed) return;
+    doCut();
+  }
+
+  /* ---------- drag the knife to cut the cake ---------- */
+
+  const showKnife = () => {
+    if (els.knife) els.knife.style.opacity = '1';
+  };
+  const hideKnife = () => {
+    if (els.knife) els.knife.style.opacity = '0';
+  };
+  const resetKnife = () => {
+    if (els.knife) els.knife.style.transform = 'translate(40px, -40px) rotate(18deg)';
+  };
+
+  const knifeFollow = (clientX, clientY) => {
+    if (!els.knife || !els.cake) return;
+    const rect = els.cake.getBoundingClientRect();
+    const x = clientX - rect.left - 22;
+    const y = clientY - rect.top - 34;
+    els.knife.style.transform = `translate(${x}px, ${y}px) rotate(-10deg)`;
+  };
+
+  const startDrag = (clientX, clientY) => {
+    if (!wished || cut || destroyed || isDragging) return;
+    isDragging = true;
+    enteredCake = false;
+    crossedCake = false;
+    showKnife();
+    knifeFollow(clientX, clientY);
+    setStatus('drag the knife through the cake');
+  };
+
+  const moveDrag = (clientX, clientY) => {
+    if (!isDragging || destroyed) return;
+    knifeFollow(clientX, clientY);
+    if (!els.cake) return;
+    const rect = els.cake.getBoundingClientRect();
+    const inside = clientX >= rect.left && clientX <= rect.right &&
+                   clientY >= rect.top && clientY <= rect.bottom;
+    if (inside) enteredCake = true;
+    if (enteredCake && !inside && clientY > rect.top + rect.height * 0.3) {
+      crossedCake = true;
+    }
+  };
+
+  const endDrag = () => {
+    if (!isDragging) return;
+    const didCut = crossedCake;
+    isDragging = false;
+    if (didCut) {
+      cutCake();
+    } else {
+      resetKnife();
+      setStatus('drag the knife all the way through the cake ♡');
+    }
+  };
+
+  function doCut() {
+    if (!wished || cutting || cut || destroyed) return;
     cutting = true;
+    isDragging = false;
+    hideKnife();
     if (els.cake) els.cake.classList.add('is-cutting');
     setStatus('here comes the first slice…');
     audio.playChime();
@@ -271,12 +346,132 @@ export function createCake(options = {}) {
     }
   }
 
+  /* ---------- shake to blow ---------- */
+
+  function startShake() {
+    if (wished || shake || destroyed) return;
+
+    shake = {
+      active: false,
+      lastX: 0,
+      lastY: 0,
+      lastZ: 0
+    };
+
+    shakeHandler = (event) => {
+      if (!shake || !shake.active || wished || destroyed) return;
+      const acc = event.accelerationIncludingGravity;
+      if (!acc) return;
+
+      const dx = Math.abs(acc.x - shake.lastX);
+      const dy = Math.abs(acc.y - shake.lastY);
+      const dz = Math.abs(acc.z - shake.lastZ);
+      shake.lastX = acc.x;
+      shake.lastY = acc.y;
+      shake.lastZ = acc.z;
+
+      const magnitude = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (magnitude > SHAKE_THRESHOLD) {
+        cleanupShake();
+        if (!wished && !destroyed) {
+          setStatus('here comes your wish…');
+          blowSequence();
+        }
+      }
+    };
+
+    const enable = () => {
+      if (
+        typeof DeviceMotionEvent !== 'undefined' &&
+        typeof DeviceMotionEvent.requestPermission === 'function'
+      ) {
+        DeviceMotionEvent.requestPermission()
+          .then((response) => {
+            if (response === 'granted') {
+              window.addEventListener('devicemotion', shakeHandler);
+              shake.active = true;
+              setStatus('shake your device to blow out the candles');
+            } else {
+              shake = null;
+              shakeHandler = null;
+              if (typeof options.onMicError === 'function') {
+                options.onMicError('motion sensing not allowed — tap the candles instead ♡');
+              }
+            }
+          })
+          .catch(() => {
+            shake = null;
+            shakeHandler = null;
+            if (typeof options.onMicError === 'function') {
+              options.onMicError('couldn’t access motion sensors — tap the candles instead ♡');
+            }
+          });
+      } else {
+        window.addEventListener('devicemotion', shakeHandler);
+        shake.active = true;
+        setStatus('shake your device to blow out the candles');
+      }
+    };
+
+    enable();
+  }
+
+  function cleanupShake() {
+    if (shakeHandler) {
+      window.removeEventListener('devicemotion', shakeHandler);
+      shakeHandler = null;
+    }
+    shake = null;
+  }
+
+  function stopShake() {
+    cleanupShake();
+    if (!wished && !destroyed) {
+      if (remaining === 1) {
+        setStatus('one little candle left — make it count');
+      } else if (remaining > 1) {
+        setStatus(`${remaining} little candles still glowing`);
+      } else {
+        setStatus('close your eyes & make it a good one');
+      }
+    }
+  }
+
   /* ---------- wire controls ---------- */
 
   if (els.blowBtn) els.blowBtn.addEventListener('click', blowSequence);
   if (els.micBtn) els.micBtn.addEventListener('click', startMic);
   if (els.micCancel) els.micCancel.addEventListener('click', cancelMic);
+  if (els.shakeBtn) els.shakeBtn.addEventListener('click', startShake);
   if (els.cutBtn) els.cutBtn.addEventListener('click', cutCake);
+
+  /* drag-to-cut: works with mouse (laptop) and touch (mobile) */
+  const onPointerDown = (event) => startDrag(event.clientX, event.clientY);
+  const onPointerMove = (event) => moveDrag(event.clientX, event.clientY);
+  const onPointerUp = () => endDrag();
+
+  if (els.cakeStage) {
+    els.cakeStage.addEventListener('pointerdown', onPointerDown, { passive: false });
+    els.cakeStage.addEventListener('touchstart', (event) => {
+      const t = event.changedTouches[0];
+      startDrag(t.clientX, t.clientY);
+    }, { passive: false });
+  }
+  if (els.knife) {
+    els.knife.addEventListener('pointerdown', (event) => {
+      event.stopPropagation();
+      startDrag(event.clientX, event.clientY);
+    }, { passive: false });
+  }
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('touchmove', (event) => {
+    const t = event.changedTouches[0];
+    moveDrag(t.clientX, t.clientY);
+  }, { passive: true });
+  window.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('pointercancel', onPointerUp);
+  window.addEventListener('touchend', onPointerUp);
+  window.addEventListener('touchcancel', onPointerUp);
 
   return {
     blowAll: blowSequence,
@@ -290,6 +485,7 @@ export function createCake(options = {}) {
     destroy() {
       destroyed = true;
       cleanupMic();
+      cleanupShake();
       for (const id of timers) clearTimeout(id);
       timers.clear();
     }

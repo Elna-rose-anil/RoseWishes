@@ -447,3 +447,188 @@ class PartyAudio {
 }
 
 export const audio = new PartyAudio();
+
+/* =========================================================
+   LIVE / MAGICAL TOUCHES — subtle, mobile-friendly
+   ========================================================= */
+
+/* ---------- sparkle cursor trail (mouse only) ---------- */
+
+let sparkleLayer = null;
+let sparkleEnabled = false;
+
+export function initSparkleTrail() {
+  if (sparkleEnabled || typeof window === 'undefined') return;
+  if (window.matchMedia('(pointer: coarse)').matches) return; // skip on touch devices
+
+  sparkleLayer = document.createElement('div');
+  sparkleLayer.className = 'sparkle-layer';
+  document.body.appendChild(sparkleLayer);
+
+  let last = 0;
+  document.addEventListener('mousemove', (event) => {
+    const now = performance.now();
+    if (now - last < 90) return; // throttle
+    last = now;
+
+    const sparkle = document.createElement('span');
+    sparkle.className = 'sparkle';
+    const size = 4 + Math.random() * 6;
+    sparkle.style.width = `${size}px`;
+    sparkle.style.height = `${size}px`;
+    sparkle.style.left = `${event.clientX}px`;
+    sparkle.style.top = `${event.clientY}px`;
+
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 18 + Math.random() * 22;
+    sparkle.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    sparkle.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+
+    const hue = 320 + Math.random() * 40; // pinks
+    sparkle.style.background = `hsl(${hue}, 80%, 90%)`;
+    sparkle.style.boxShadow = `0 0 8px hsla(${hue}, 80%, 90%, 0.9)`;
+
+    sparkleLayer.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 1200);
+  });
+
+  sparkleEnabled = true;
+}
+
+/* ---------- shooting star ---------- */
+
+export function shootStar() {
+  const existing = document.querySelector('.shooting-star');
+  if (existing) existing.remove();
+
+  const star = document.createElement('div');
+  star.className = 'shooting-star';
+  document.body.appendChild(star);
+
+  requestAnimationFrame(() => {
+    star.classList.add('is-shooting');
+  });
+
+  setTimeout(() => star.remove(), 1800);
+}
+
+/* ---------- wish bubble ---------- */
+
+export function showWishBubble(x, y, text = 'your wish is on its way ✦') {
+  const existing = document.querySelector('.wish-bubble');
+  if (existing) existing.remove();
+
+  const bubble = document.createElement('div');
+  bubble.className = 'wish-bubble';
+  bubble.textContent = text;
+  bubble.style.left = `${x}px`;
+  bubble.style.top = `${y}px`;
+  document.body.appendChild(bubble);
+
+  requestAnimationFrame(() => {
+    bubble.classList.add('is-showing');
+  });
+
+  setTimeout(() => bubble.remove(), 1800);
+}
+
+/* ---------- music notes bounce while melody plays ---------- */
+
+let noteInterval = 0;
+
+export function toggleMusicNotes(on) {
+  if (noteInterval) {
+    clearInterval(noteInterval);
+    noteInterval = 0;
+  }
+  if (!on) return;
+
+  const spawn = () => {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    const note = document.createElement('span');
+    note.className = 'music-note';
+    note.textContent = Math.random() > 0.5 ? '♪' : '♫';
+    note.style.left = `${8 + Math.random() * 84}%`;
+    note.style.top = `55%`;
+    note.style.color = ['#dd7f99', '#e894ab', '#c58bb0', '#e7a6b8', '#b9a0d8'][
+      Math.floor(Math.random() * 5)
+    ];
+    note.style.fontSize = `${16 + Math.random() * 10}px`;
+    document.body.appendChild(note);
+    setTimeout(() => note.remove(), 2400);
+  };
+
+  spawn();
+  noteInterval = setInterval(spawn, 1500);
+}
+
+/* ---------- petal fall on click (card page) ---------- */
+
+export function initPetalClick() {
+  if (typeof window === 'undefined') return;
+  document.addEventListener('click', (event) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const target = event.target.closest('button, a, input, textarea, select');
+    if (target) return; // don't trigger on interactive elements
+
+    const rect = document.getElementById('petalCanvas')?.getBoundingClientRect();
+    if (!rect) return;
+
+    for (let i = 0; i < 4; i += 1) {
+      const p = document.createElement('span');
+      p.className = 'click-petal';
+      p.style.left = `${event.clientX}px`;
+      p.style.top = `${event.clientY}px`;
+      p.style.setProperty('--c', ['#f8b9c9', '#f3a1b8', '#e98aa5', '#ffd0dc'][i % 4]);
+      p.style.setProperty('--tx', `${(Math.random() - 0.5) * 120}px`);
+      p.style.setProperty('--ty', `${30 + Math.random() * 40}px`);
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 900);
+    }
+  }, { passive: true });
+}
+
+const clickPetalStyle = document.createElement('style');
+clickPetalStyle.textContent = `
+  .click-petal {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--c, #f8b9c9);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 35;
+    opacity: 0.9;
+    filter: drop-shadow(0 2px 4px rgba(122, 61, 83, 0.25));
+    animation: click-petal-fall 0.9s ease-out forwards;
+  }
+  @keyframes click-petal-fall {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.9; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0.6) rotate(720deg); opacity: 0; }
+  }
+`;
+document.head.appendChild(clickPetalStyle);
+
+/* ---------- floating sparkles on card page ---------- */
+
+export function createFloatingSparkles(container, count = 12) {
+  if (!container || typeof window === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const layer = document.createElement('div');
+  layer.className = 'card-sparkles';
+  container.appendChild(layer);
+
+  const colors = ['#fffaf4', '#ffd9c8', '#f8b9c9', '#e98aa5', '#d7f0e4', '#b9a6e3'];
+
+  for (let i = 0; i < count; i += 1) {
+    const s = document.createElement('span');
+    s.className = 'card-sparkle';
+    s.style.left = `${10 + Math.random() * 80}%`;
+    s.style.top = `${10 + Math.random() * 90}%`;
+    s.style.background = colors[Math.floor(Math.random() * colors.length)];
+    s.style.animationDelay = `${Math.random() * 6}s`;
+    s.style.animationDuration = `${5 + Math.random() * 4}s`;
+    layer.appendChild(s);
+  }
+}

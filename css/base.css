@@ -83,6 +83,83 @@
   --t-ink: #3e4d5f;
 }
 
+/* =========================================================
+   Reference-inspired curated themes
+   ========================================================= */
+
+/* cream garden — elegant wedding-invite: cream, lavender, butter, blush, sage */
+.theme-cream-garden {
+  --t-bg: #fdfbf6;
+  --t-bg-2: #f1e9fa;
+  --t-bg-3: #fdf3d9;
+  --t-accent: #b39bd4;
+  --t-deep: #7c6a9e;
+  --t-soft: #f6d9d3;
+  --t-glow: #f8edc6;
+  --t-ink: #4a4258;
+}
+
+/* pastel scrapbook — blush, mint & mustard */
+.theme-pastel-scrapbook {
+  --t-bg: #fff8f5;
+  --t-bg-2: #ffe3ea;
+  --t-bg-3: #e4f2ea;
+  --t-accent: #e79ab2;
+  --t-deep: #bd6488;
+  --t-soft: #cfe6da;
+  --t-glow: #ffe9b8;
+  --t-ink: #5a4149;
+}
+
+/* lavender bloom — lilac boutique */
+.theme-lavender-bloom {
+  --t-bg: #faf5ff;
+  --t-bg-2: #ece0f8;
+  --t-bg-3: #f7f0ff;
+  --t-accent: #b49ad9;
+  --t-deep: #8469b0;
+  --t-soft: #e3d4f5;
+  --t-glow: #f0e6ff;
+  --t-ink: #4f4166;
+}
+
+/* retro polaroid — warm cream, terracotta & teal */
+.theme-retro-polaroid {
+  --t-bg: #fbf4ea;
+  --t-bg-2: #f3e2cf;
+  --t-bg-3: #e8f0ec;
+  --t-accent: #d98a6a;
+  --t-deep: #a95f44;
+  --t-soft: #f0cdb8;
+  --t-glow: #fbe6c9;
+  --t-ink: #4f3f36;
+}
+
+/* warm gold — cream & antique gold */
+.theme-warm-gold {
+  --t-bg: #fdf8ef;
+  --t-bg-2: #f4e6c6;
+  --t-bg-3: #fbf1dd;
+  --t-accent: #d4a545;
+  --t-deep: #9c7520;
+  --t-soft: #efdcae;
+  --t-glow: #fbeec9;
+  --t-ink: #4d4030;
+}
+
+/* midnight glass — dark, glassy & starry */
+.theme-midnight {
+  --t-bg: #0a0f1a;
+  --t-bg-2: #121833;
+  --t-bg-3: #17203a;
+  --t-accent: #f472b6;
+  --t-deep: #c084fc;
+  --t-soft: #2a2750;
+  --t-glow: #1b2447;
+  --t-ink: #f8fafc;
+  color-scheme: dark;
+}
+
 * { box-sizing: border-box; }
 
 html {

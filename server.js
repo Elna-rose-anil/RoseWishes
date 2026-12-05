@@ -28,12 +28,30 @@ const MIME = {
   '.woff2': 'font/woff2'
 };
 
-const THEMES = ['blush', 'lavender', 'mint', 'peach', 'sky'];
+const THEMES = [
+  'cream-garden',
+  'pastel-scrapbook',
+  'lavender-bloom',
+  'retro-polaroid',
+  'warm-gold',
+  'midnight',
+  'blush',
+  'lavender',
+  'mint',
+  'peach',
+  'sky'
+];
 const FONTS = ['caveat', 'dancing', 'playfair', 'quicksand', 'courier'];
 const MAX_PHOTOS = 6;
 const MAX_PHOTO_LENGTH = 600_000;
 const MAX_PHOTOS_TOTAL = 3_000_000;
 const THEME_COLORS = {
+  'cream-garden': '#fdfbf6',
+  'pastel-scrapbook': '#fff8f5',
+  'lavender-bloom': '#faf5ff',
+  'retro-polaroid': '#fbf4ea',
+  'warm-gold': '#fdf8ef',
+  midnight: '#0a0f1a',
   blush: '#fff4f6',
   lavender: '#f9f4ff',
   mint: '#f3fcf8',
@@ -91,7 +109,7 @@ function validateCard(raw) {
   }
 
   const font = FONTS.includes(raw.font) ? raw.font : 'caveat';
-  const theme = THEMES.includes(raw.theme) ? raw.theme : 'blush';
+  const theme = THEMES.includes(raw.theme) ? raw.theme : 'lavender-bloom';
 
   let candles = Number(raw.candles);
   if (!Number.isFinite(candles)) candles = 5;

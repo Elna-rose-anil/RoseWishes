@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" aria-label="A teddy bear holding a box of chocolates">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d99a68"/>
+      <stop offset="100%" stop-color="#a96a3f"/>
+    </linearGradient>
+    <linearGradient id="furDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b87a4e"/>
+      <stop offset="100%" stop-color="#8f5530"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4d9b8"/>
+      <stop offset="100%" stop-color="#e3bd93"/>
+    </linearGradient>
+    <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9a5527"/>
+      <stop offset="100%" stop-color="#63300f"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b06a33"/>
+      <stop offset="100%" stop-color="#8a4a20"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe08a"/>
+      <stop offset="100%" stop-color="#e0a92e"/>
+    </linearGradient>
+    <radialGradient id="chocDark" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#6b3a1e"/>
+      <stop offset="100%" stop-color="#2e160a"/>
+    </radialGradient>
+    <radialGradient id="chocMilk" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#c98a52"/>
+      <stop offset="100%" stop-color="#7a4420"/>
+    </radialGradient>
+    <radialGradient id="chocWhite" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#fff6e6"/>
+      <stop offset="100%" stop-color="#e6cba6"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5a2c14" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="150" cy="306" rx="92" ry="12" fill="#5a2c14" opacity="0.12"/>
+
+  <!-- legs -->
+  <g filter="url(#soft)">
+    <ellipse cx="112" cy="286" rx="34" ry="24" fill="url(#furDark)"/>
+    <ellipse cx="188" cy="286" rx="34" ry="24" fill="url(#furDark)"/>
+    <ellipse cx="112" cy="290" rx="18" ry="12" fill="url(#belly)" opacity="0.9"/>
+    <ellipse cx="188" cy="290" rx="18" ry="12" fill="url(#belly)" opacity="0.9"/>
+  </g>
+
+  <!-- arms -->
+  <g filter="url(#soft)">
+    <ellipse cx="82" cy="210" rx="24" ry="42" fill="url(#furDark)" transform="rotate(-22 82 210)"/>
+    <ellipse cx="218" cy="210" rx="24" ry="42" fill="url(#furDark)" transform="rotate(22 218 210)"/>
+    <ellipse cx="64" cy="242" rx="16" ry="14" fill="url(#belly)"/>
+    <ellipse cx="236" cy="242" rx="16" ry="14" fill="url(#belly)"/>
+  </g>
+
+  <!-- body -->
+  <ellipse cx="150" cy="214" rx="66" ry="64" fill="url(#fur)" filter="url(#soft)"/>
+  <ellipse cx="150" cy="224" rx="44" ry="50" fill="url(#belly)"/>
+
+  <!-- ears (behind head) -->
+  <circle cx="100" cy="64" r="28" fill="url(#fur)"/>
+  <circle cx="100" cy="64" r="15" fill="#e8b98f"/>
+  <circle cx="200" cy="64" r="28" fill="url(#fur)"/>
+  <circle cx="200" cy="64" r="15" fill="#e8b98f"/>
+
+  <!-- head -->
+  <circle cx="150" cy="112" r="64" fill="url(#fur)" filter="url(#soft)"/>
+
+  <!-- muzzle -->
+  <ellipse cx="150" cy="136" rx="38" ry="30" fill="url(#belly)"/>
+
+  <!-- eyes -->
+  <circle cx="126" cy="104" r="7" fill="#2e1b10"/>
+  <circle cx="174" cy="104" r="7" fill="#2e1b10"/>
+  <circle cx="128.5" cy="101.5" r="2.4" fill="#ffffff"/>
+  <circle cx="176.5" cy="101.5" r="2.4" fill="#ffffff"/>
+
+  <!-- nose + smile -->
+  <ellipse cx="150" cy="127" rx="12" ry="8.5" fill="#3a2013"/>
+  <ellipse cx="147" cy="124.5" rx="3.5" ry="2.2" fill="#ffffff" opacity="0.5"/>
+  <path d="M150 136 Q150 145 139 148" fill="none" stroke="#5a3420" stroke-width="3" stroke-linecap="round"/>
+  <path d="M150 136 Q150 145 161 148" fill="none" stroke="#5a3420" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- cheeks -->
+  <circle cx="112" cy="133" r="10" fill="#f2a6a0" opacity="0.55"/>
+  <circle cx="188" cy="133" r="10" fill="#f2a6a0" opacity="0.55"/>
+
+  <!-- bow tie -->
+  <g transform="translate(150 176)">
+    <path d="M0 0 L-26 -13 Q-34 -2 -26 9 L0 0 Z" fill="#ff7fa8"/>
+    <path d="M0 0 L26 -13 Q34 -2 26 9 L0 0 Z" fill="#ff7fa8"/>
+    <circle cx="0" cy="0" r="8" fill="#e8608c"/>
+  </g>
+
+  <!-- box of chocolates in the lap -->
+  <g filter="url(#soft)">
+    <rect x="98" y="208" width="104" height="30" rx="9" fill="#7a3f1b"/>
+    <rect x="94" y="226" width="112" height="16" rx="7" fill="url(#rimGrad)"/>
+    <rect x="98" y="238" width="104" height="40" rx="9" fill="url(#boxGrad)"/>
+    <!-- truffles -->
+    <circle cx="116" cy="232" r="9" fill="url(#chocDark)"/>
+    <circle cx="146" cy="230" r="9" fill="url(#chocMilk)"/>
+    <circle cx="176" cy="232" r="9" fill="url(#chocWhite)"/>
+    <circle cx="128" cy="246" r="9" fill="url(#chocWhite)"/>
+    <circle cx="160" cy="246" r="9" fill="url(#chocDark)"/>
+    <circle cx="188" cy="245" r="8" fill="url(#chocMilk)"/>
+    <!-- truffle swirls -->
+    <path d="M112 232 q4 -5 8 0" fill="none" stroke="#f0d3b0" stroke-width="1.6" opacity="0.7"/>
+    <path d="M142 230 q4 -5 8 0" fill="none" stroke="#3a2013" stroke-width="1.6" opacity="0.5"/>
+    <path d="M124 246 q4 -5 8 0" fill="none" stroke="#8a5a2a" stroke-width="1.6" opacity="0.6"/>
+    <!-- gold ribbon -->
+    <rect x="144" y="238" width="12" height="40" fill="url(#gold)" opacity="0.95"/>
+    <path d="M150 244 l-16 -8 q-6 8 0 14 l16 -6 Z" fill="url(#gold)"/>
+    <path d="M150 244 l16 -8 q6 8 0 14 l-16 -6 Z" fill="url(#gold)"/>
+    <circle cx="150" cy="244" r="5" fill="#e0a92e"/>
+    <!-- little heart on the box -->
+    <path d="M150 262 c-4 -5 -12 -3 -12 4 c0 6 8 10 12 14 c4 -4 12 -8 12 -14 c0 -7 -8 -9 -12 -4 Z" fill="#ff8fb1"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#ffd6e2">
+    <path d="M238 74 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+    <path d="M58 96 l2.2 6 6 2.2 -6 2.2 -2.2 6 -2.2 -6 -6 -2.2 6 -2.2 Z" opacity="0.85"/>
+    <path d="M226 140 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8 Z" opacity="0.8"/>
+  </g>
+</svg>
